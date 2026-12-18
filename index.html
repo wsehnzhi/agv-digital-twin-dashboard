@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#061a32" />
+  <link rel="icon" href="data:," />
+  <title>航空航天复合材料智慧工厂</title>
+</head>
+<body>
+  <main class="console">
+    <header class="masthead">
+      <h1>航空航天复合材料智慧工厂</h1>
+      <p>AEROSPACE COMPOSITE DIGITAL TWIN</p>
+    </header>
+
+    <div class="layout">
+      <section class="player" aria-label="工厂视频播放器">
+        <div class="player-window">
+          <video id="factory-video" poster="/assets/factory-poster.jpg" autoplay muted loop playsinline aria-label="工厂展示"></video>
+        </div>
+      </section>
+
+      <article class="zone zone-warehouse" data-zone="warehouse" aria-labelledby="title-warehouse">
+        <div class="viewport">
+          <canvas tabindex="0" aria-label="智能仓储 3D 视图，方向键旋转，正负号缩放"></canvas>
+          <p class="scene-status" role="status">正在加载 AGV 场景…</p>
+        </div>
+        <div class="zone-caption">
+          <i class="zone-icon" data-icon="warehouse" aria-hidden="true"></i>
+          <div><h2 id="title-warehouse">智能仓储单元</h2><p>SMART WAREHOUSE UNIT</p></div>
+          <button class="scene-control" type="button" aria-label="查看智能仓储单元" title="放大场景"><i data-icon="chevron"></i></button>
+        </div>
+      </article>
+
+      <article class="zone zone-hotpress" data-zone="hotpress" aria-labelledby="title-hotpress">
+        <div class="viewport">
+          <canvas tabindex="0" aria-label="热压固化 3D 视图，方向键旋转，正负号缩放"></canvas>
+          <p class="scene-status" role="status">正在加载热压固化场景…</p>
+        </div>
+        <div class="zone-caption">
+          <i class="zone-icon" data-icon="thermal" aria-hidden="true"></i>
+          <div><h2 id="title-hotpress">热压固化单元</h2><p>HOT PRESS &amp; AUTOCLAVE UNIT</p></div>
+          <button class="scene-control" type="button" aria-label="查看热压固化单元" title="放大场景"><i data-icon="chevron"></i></button>
+        </div>
+      </article>
+
+      <article class="zone zone-prep" data-zone="prep" aria-labelledby="title-prep">
+        <div class="viewport"><canvas tabindex="0" aria-label="前置处理 3D 视图，方向键旋转，正负号缩放"></canvas><p class="scene-status" role="status" hidden></p></div>
+        <div class="zone-caption">
+          <i class="zone-icon" data-icon="prep" aria-hidden="true"></i>
+          <div><h2 id="title-prep">前置处理单元</h2><p>PRE-PROCESSING UNIT</p></div>
+          <button class="scene-control" type="button" aria-label="查看前置处理单元" title="放大场景"><i data-icon="chevron"></i></button>
+        </div>
+      </article>
+
+      <article class="zone zone-overview" data-zone="overview" aria-labelledby="title-overview">
+        <div class="viewport"><canvas tabindex="0" aria-label="预浸料生产单元 3D 视图，方向键旋转，正负号缩放"></canvas><p class="scene-status" role="status" hidden></p></div>
+        <div class="zone-caption">
+          <i class="zone-icon" data-icon="factory" aria-hidden="true"></i>
+          <div><h2 id="title-overview">预浸料生产单元</h2><p>PREPREG PRODUCTION UNIT</p></div>
+          <button class="scene-control" type="button" aria-label="查看预浸料生产单元" title="放大场景"><i data-icon="chevron"></i></button>
+        </div>
+        <button class="reset-view" type="button" aria-label="重置预浸料生产单元镜头" title="重置镜头"><i data-icon="reset"></i></button>
+      </article>
+    </div>
+    <dialog id="scene-dialog" aria-labelledby="dialog-title">
+      <div class="dialog-head">
+        <h2 id="dialog-title"></h2>
+        <form method="dialog"><button class="control" aria-label="关闭场景">×</button></form>
+      </div>
+      <div class="dialog-view"></div>
+      <div class="dialog-foot">拖动旋转 · 滚轮缩放 <button id="dialog-reset" type="button">重置镜头</button></div>
+    </dialog>
+  </main>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
